@@ -9664,3 +9664,24 @@ function getOrCreateMailboxFolder([string] $absolutePathOfMailboxFolder){
     }
     return $folder
 }
+
+function  forciblyUnjoinComputerFromDomain  {
+    <# 
+        .DESCRIPTION
+        Forcibly unjoins the  current computer from whatever domain it happens to be joined to
+    #>
+
+    $result = $(
+        Invoke-CimMethod -InputObject (Get-CimInstance -ClassName Win32_ComputerSystem  ) -MethodName UnjoinDomainOrWorkgroup -Arguments @{
+            Password = $null
+            UserName = $null
+            FUnjoinOptions = [uint32] 0
+        }
+    )
+    if($($result.ReturnValue) -eq 0){
+        write-information  "success!  restarting."
+        Restart-Computer -Force
+    } else {
+        write-error "unjoining failed with the following result: $($result)"
+    }    
+}

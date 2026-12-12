@@ -108,6 +108,7 @@ function Initialize-RemoteSessions {
         "Enable-UserAccountControl"
         "expandArchiveFile"
         "findFileInProgramFiles"
+        "forciblyUnjoinComputerFromDomain"
         "format-sortedlist"
         "Get-EncodedPowershellCommand"
         "Get-InternetConnectedIpAddress"
