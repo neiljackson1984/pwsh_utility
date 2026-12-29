@@ -9685,3 +9685,23 @@ function  forciblyUnjoinComputerFromDomain  {
         write-error "unjoining failed with the following result: $($result)"
     }    
 }
+
+function enableAndResetPowershellRemoting {
+    restart-service winrm
+
+    Disable-Psremoting -force -confirm:$false
+    powershell -c {Disable-Psremoting -force -confirm:$false}
+    pwsh -c {Disable-Psremoting -force -confirm:$false}
+    
+    # 1. Unregister the existing (potentially-broken) PowerShell 7 session configurations
+    Get-PSSessionConfiguration -Name PowerShell.7* | Unregister-PSSessionConfiguration -Force
+
+    # 2. Re-enable PowerShell remoting to register a new, correct configuration
+    ## Enable-PSRemoting -Force  -SkipNetworkProfileCheck
+    Enable-PSRemoting -Force 
+
+    <# set startup of winrm to automatic rather than the default which is delayed-start. #>
+    ## set-service winrm -startuptype automatic
+    pwsh -c {set-service winrm -startuptype automatic}
+    
+}

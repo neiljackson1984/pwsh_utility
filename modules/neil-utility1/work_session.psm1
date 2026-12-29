@@ -106,6 +106,7 @@ function Initialize-RemoteSessions {
         "Enable-IPv6"
         "Enable-RemoteDesktop"
         "Enable-UserAccountControl"
+        "enableAndResetPowershellRemoting"
         "expandArchiveFile"
         "findFileInProgramFiles"
         "forciblyUnjoinComputerFromDomain"
