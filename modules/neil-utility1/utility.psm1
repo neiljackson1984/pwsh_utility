@@ -9698,7 +9698,8 @@ function enableAndResetPowershellRemoting {
 
     # 2. Re-enable PowerShell remoting to register a new, correct configuration
     ## Enable-PSRemoting -Force  -SkipNetworkProfileCheck
-    Enable-PSRemoting -Force 
+    ## Enable-PSRemoting -Force 
+    pwsh -c "Enable-PSRemoting -Force"
 
     <# set startup of winrm to automatic rather than the default which is delayed-start. #>
     ## set-service winrm -startuptype automatic
