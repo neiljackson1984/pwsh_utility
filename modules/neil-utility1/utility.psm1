@@ -4902,6 +4902,13 @@ function Connect-ToScreenconnectByMeansOfBitwardenItem {
     $cwcServerConnection = $($cwcModule.Module.SessionState.PSVariable?.GetValue("CWCServerConnection"))
     <#  I am not sure this is a reliable way to detect whether there is an
         existing connection. 
+
+        2026-12-31-1435: I think $cwcServerConnection, as computed above, is
+        always null, now that we are using version 0.5 of ConnectwiseControlApi
+        powershell module (and screenconnect version 26.7.9.9810).  I suspect it
+        might have also always been null even when we were using version 0.3.1
+        of ConnectwiseControlApi and version 22.4.20001.8817  of Screenconnect.
+        I suspect that it has always, always been null.
     #>
     write-verbose "cwcServerConnection: $($cwcServerConnection)"
 
@@ -4998,6 +5005,19 @@ function runInCwcSession {
         Uninstall-Module ConnectWiseControlAPI
         Update-Module ConnectWiseControlAPI -MaximumVersion 0.3.1.0
         ```
+
+        2026-12-31-1407: we have upgraded the screenconnect server from version
+        22.4.20001.8817 to version 26.7.9.9810 . We might now be able to upgrade
+        the ConnectWiseControlAPI powershell module from version 0.3.1.0 , which
+        we have been stuck on due to incompatibility with newer versions of
+        screenconnect, to version  0.5.0 (the latest available in Powershell
+        Gallery as of 2026-12-31-1410)
+
+        ```
+        find-psresource ConnectWiseControlAPI
+        Uninstall-PsResource ConnectWiseControlAPI
+
+        ```
     #>
 
 
@@ -5062,11 +5082,12 @@ function runInCwcSession {
             Powershell = $True 
             Command =  (
                 @(
-                    "#maxlength=1000000"
+                    ## "#maxlength=1000000"
                     $pwsh ? (getCwcPwshWrappedCommand $augmentedCommand) : $augmentedCommand
                 ) -join "`n"
             )
             NoWait = $NoWait
+            MaxLength = 1000000
         } +
         $(if($timeout.TotalMilliseconds){@{Timeout = $timeout.TotalMilliseconds}} else {@{}})
     ) | % { Invoke-CWCCommand @_ }
