@@ -4899,16 +4899,11 @@ function Connect-ToScreenconnectByMeansOfBitwardenItem {
     $cwcModule = $((Get-Command connect-cwc).Module)
     write-verbose "cwcModule: $($cwcModule)"
 
-    $cwcServerConnection = $($cwcModule.Module.SessionState.PSVariable?.GetValue("CWCServerConnection"))
+    $cwcServerConnection = $($cwcModule.SessionState.PSVariable?.GetValue("CWCServerConnection"))
     <#  I am not sure this is a reliable way to detect whether there is an
         existing connection. 
 
-        2026-12-31-1435: I think $cwcServerConnection, as computed above, is
-        always null, now that we are using version 0.5 of ConnectwiseControlApi
-        powershell module (and screenconnect version 26.7.9.9810).  I suspect it
-        might have also always been null even when we were using version 0.3.1
-        of ConnectwiseControlApi and version 22.4.20001.8817  of Screenconnect.
-        I suspect that it has always, always been null.
+
     #>
     write-verbose "cwcServerConnection: $($cwcServerConnection)"
 
